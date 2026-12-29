@@ -30,6 +30,9 @@
                 <span>📥</span> Review Proposals ({{ pending_faculty_events|length }})
             </a>
         {% endif %}
+        <a href="{{ url_for('club_payments') }}" class="morphic-btn">
+            <span>💳</span> Verify Payments
+        </a>
         <a href="{{ url_for('profile_settings') }}" class="morphic-btn">
             <span>⚙️</span> Profile Settings
         </a>

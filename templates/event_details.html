@@ -170,10 +170,22 @@
             <!-- Action Buttons based on user state -->
             {% if registration %}
                 <!-- Already Registered -->
-                <div style="background: var(--sticky-mint); border: 1px solid var(--stamp-green); border-radius: 6px; padding: 0.9rem; text-align: center; margin-bottom: 1rem;">
-                    <span class="rubber-stamp stamp-verified" style="font-size: 0.75rem; margin-bottom: 0.4rem;">PASS CONFIRMED</span>
-                    <p style="font-size: 0.85rem; font-weight: 700; color: #166534; margin-top: 4px;">Ticket: {{ registration.ticket_code }}</p>
-                </div>
+                {% if registration.payment_status == 'pending' %}
+                    <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #d97706; border-radius: 6px; padding: 0.9rem; text-align: center; margin-bottom: 1rem;">
+                        <span class="rubber-stamp stamp-pending" style="font-size: 0.75rem; margin-bottom: 0.4rem;">PAYMENT PENDING</span>
+                        <p style="font-size: 0.85rem; font-weight: 700; margin-top: 4px;">Pass activates after the club or admin verifies your payment.</p>
+                    </div>
+                {% elif registration.payment_status == 'rejected' %}
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #dc2626; border-radius: 6px; padding: 0.9rem; text-align: center; margin-bottom: 1rem;">
+                        <span class="rubber-stamp stamp-rejected" style="font-size: 0.75rem; margin-bottom: 0.4rem;">PAYMENT REJECTED</span>
+                        <p style="font-size: 0.85rem; font-weight: 700; margin-top: 4px;">Contact the event club or admin for help.</p>
+                    </div>
+                {% else %}
+                    <div style="background: var(--sticky-mint); border: 1px solid var(--stamp-green); border-radius: 6px; padding: 0.9rem; text-align: center; margin-bottom: 1rem;">
+                        <span class="rubber-stamp stamp-verified" style="font-size: 0.75rem; margin-bottom: 0.4rem;">PASS CONFIRMED</span>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: #166534; margin-top: 4px;">Ticket: {{ registration.ticket_code }}</p>
+                    </div>
+                {% endif %}
 
                 <a href="{{ url_for('view_ticket', registration_id=registration.id) }}" class="tactile-btn tactile-btn-primary" style="width: 100%; margin-bottom: 0.8rem;">
                     🎟️ View Admit-One Pass

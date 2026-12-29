@@ -54,13 +54,18 @@
 
                 {% elif session.get('role') == 'club' %}
                 <li>
-                    <a href="{{ url_for('club_dashboard') }}" class="nav-tab-btn {% if 'club' in request.endpoint and request.endpoint != 'club_events' and request.endpoint != 'club_approvals' %}active{% endif %}" style="color: var(--rgcet-royal); font-weight: 700;">
+                    <a href="{{ url_for('club_dashboard') }}" class="nav-tab-btn {% if 'club' in request.endpoint and request.endpoint not in ['club_events', 'club_approvals', 'club_payments', 'club_verify_payment'] %}active{% endif %}" style="color: var(--rgcet-royal); font-weight: 700;">
                         <span>👥</span> {{ session.get('club_name', 'Club Desk') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ url_for('club_events') }}" class="nav-tab-btn {% if request.endpoint == 'club_events' %}active{% endif %}">
                         <span>📝</span> Events
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('club_payments') }}" class="nav-tab-btn {% if request.endpoint == 'club_payments' %}active{% endif %}">
+                        <span>💳</span> Payments
                     </a>
                 </li>
                 {% if session.get('club_role') == 'faculty' %}
